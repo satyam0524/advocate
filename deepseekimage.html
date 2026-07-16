@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>National Lok Adalat Notice Image</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js">
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            max-width: 480px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin: 10px auto;
+        }
+
+        .app-container h2 {
+            font-size: 20px;
+            color: #1a2b4c;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .app-container .subhead {
+            color: #5a6a7c;
+            font-size: 13px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid #eef2f6;
+            padding-bottom: 12px;
+        }
+
+        .customer-info {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 16px;
+            border: 1px solid #eef2f6;
+            font-size: 13px;
+        }
+
+        .customer-info .row {
+            display: flex;
+            justify-content: space-between;
+            padding: 3px 0;
+        }
+
+        .customer-info .label {
+            color: #5a6a7c;
+            font-weight: 500;
+        }
+
+        .customer-info .value {
+            color: #1a2b4c;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 14px;
+            background: #25d366;
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .btn-primary:hover {
+            background: #1da851;
+            transform: scale(1.01);
+        }
+
+        .btn-primary:disabled {
+            background: #a8d5ba;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 12px;
+            background: #eef2f6;
+            color: #1a2b4c;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 8px;
+        }
+
+        .btn-secondary:hover {
+            background: #dce1e8;
+        }
+
+        .status-msg {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            min-height: 20px;
+        }
+
+        .status-msg.success {
+            color: #0f5c4b;
+        }
+        .status-msg.error {
+            color: #dc2626;
+        }
+        .status-msg.info {
+            color: #1e3b5c;
+        }
+
+        /* ============================================================
+           IMAGE CONTAINER - Matches your design
+           ============================================================ */
+        #image-container {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            width: 600px;
+            background: white;
+            padding: 28px 32px 24px 32px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #1a1a1a;
+            line-height: 1.6;
+            font-size: 13.5px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Header with logo and title */
+        #image-container .header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 3px double #1e3b5c;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+        }
+
+        #image-container .header .logo-icon {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1e3b5c;
+            background: #eef2f6;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        #image-container .header .title-group {
+            flex: 1;
+        }
+
+        #image-container .header .title-group .main-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e3b5c;
+            letter-spacing: 0.5px;
+        }
+
+        #image-container .header .title-group .sub-title {
+            font-size: 12px;
+            color: #5a6a7c;
+            font-weight: 500;
+        }
+
+        /* Customer name + case number row */
+        #image-container .case-header {
+            background: #f0f4fa;
+            padding: 10px 14px;
+            border-radius: 6px;
+            margin-bottom: 14px;
+            border-left: 4px solid #1e3b5c;
+        }
+
+        #image-container .case-header .cust-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        #image-container .case-header .cust-name {
+            font-weight: 700;
+            color: #1a2b4c;
+            font-size: 15px;
+        }
+
+        #image-container .case-header .case-number {
+            font-weight: 600;
+            color: #b22222;
+            font-size: 14px;
+        }
+
+        #image-container .case-header .court-name {
+            font-size: 13px;
+            color: #1e3b5c;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        /* Greeting */
+        #image-container .greeting {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: #1a2b4c;
+        }
+
+        /* Body text */
+        #image-container .body-text {
+            margin-bottom: 8px;
+            text-align: justify;
+            font-size: 13.5px;
+            line-height: 1.7;
+        }
+
+        #image-container .body-text .highlight {
+            color: #b22222;
+            font-weight: 700;
+        }
+
+        #image-container .body-text .court-highlight {
+            color: #1e3b5c;
+            font-weight: 600;
+        }
+
+        #image-container .body-text .date-highlight {
+            color: #b22222;
+            font-weight: 700;
+        }
+
+        /* Slogan section */
+        #image-container .slogan {
+            text-align: center;
+            margin: 12px 0 10px 0;
+            padding: 10px 0;
+            border-top: 1px dashed #dce1e8;
+            border-bottom: 1px dashed #dce1e8;
+        }
+
+        #image-container .slogan .line {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1e3b5c;
+            letter-spacing: 0.3px;
+        }
+
+        #image-container .slogan .line:first-child {
+            color: #b22222;
+        }
+
+        /* Footer / Contact */
+        #image-container .footer {
+            margin-top: 12px;
+            text-align: center;
+            font-size: 13px;
+            color: #1a2b4c;
+        }
+
+        #image-container .footer .company-name {
+            font-weight: 700;
+            color: #1e3b5c;
+            font-size: 14px;
+        }
+
+        #image-container .footer .contact-info {
+            font-weight: 500;
+            color: #1a2b4c;
+            font-size: 13px;
+        }
+
+        #image-container .footer .website {
+            color: #1e3b5c;
+            font-weight: 500;
+            font-size: 12px;
+        }
+
+        /* Spinner */
+        .spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 0.8s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .app-container {
+                padding: 14px;
+                margin: 6px auto;
+            }
+            #image-container {
+                width: 480px;
+                padding: 20px 22px 18px 22px;
+            }
+            #image-container .header .title-group .main-title {
+                font-size: 16px;
+            }
+            #image-container .body-text {
+                font-size: 12.5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <h2>⚖️ Lok Adalat Notice</h2>
+        <div class="subhead">Generate & share notice as image via WhatsApp</div>
+
+        <!-- Customer Info Display -->
+        <div class="customer-info" id="customerInfo">
+            <div class="row"><span class="label">Customer:</span><span class="value" id="displayCustName">Loading...</span></div>
+            <div class="row"><span class="label">Court:</span><span class="value" id="displayCourt">Loading...</span></div>
+            <div class="row"><span class="label">NI Act No.:</span><span class="value" id="displayNiAct">Loading...</span></div>
+            <div class="row"><span class="label">Case No.:</span><span class="value" id="displayCaseNo">Loading...</span></div>
+        </div>
+
+        <!-- Buttons -->
+        <button class="btn-primary" id="shareWhatsAppBtn">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Share as Image on WhatsApp
+        </button>
+
+        <button class="btn-secondary" id="refreshBtn">🔄 Refresh Preview</button>
+
+        <div id="statusMsg" class="status-msg"></div>
+    </div>
+
+    <!-- ============================================================
+    IMAGE CONTAINER - Matches your design exactly
+    ============================================================ -->
+    <div id="image-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-icon">⚖️</div>
+            <div class="title-group">
+                <div class="main-title">జాతీయ లోక్ అదాలత్ నోటీసు</div>
+                <div class="sub-title">National Lok Adalat Notice</div>
+            </div>
+        </div>
+
+        <!-- Case Header -->
+        <div class="case-header">
+            <div class="cust-row">
+                <span class="cust-name" id="imgCustName">శ్రీ/శ్రీమతి MALEKI STONE AND CO</span>
+                <span class="case-number" id="imgCaseNo">C.C./S.T.C. No. 183/2023</span>
+            </div>
+            <div class="court-name" id="imgCourt">📍 Karimnagar న్యాయస్థానం</div>
+        </div>
+
+        <!-- Greeting -->
+        <div class="greeting" id="imgGreeting">శ్రీ/శ్రీమతి MALEKI STONE AND CO గారికి,</div>
+
+        <!-- Body -->
+        <div class="body-text">
+            నా క్లయింట్ శ్రీరామ్ ఫైనాన్స్ లిమిటెడ్ తరఫున తెలియజేయునదేమనగా, మీపై దాఖలైన చెక్ బౌన్స్ కేసు
+            <span class="highlight" id="imgNiAct">C.C./S.T.C. No.183/2023</span>
+            ప్రస్తుతం <span class="court-highlight" id="imgCourtName1">Karimnagar</span> న్యాయస్థానంలో పెండింగ్‌లో ఉన్నది.
+        </div>
+
+        <div class="body-text">
+            ఈ కేసు నెగోషియబుల్ ఇన్‌స్ట్రుమెంట్స్ చట్టం, 1881 లోని సెక్షన్ 138 కింద
+            నమోదు చేయబడినది. ఈ కేసులో కోర్టు దోషిగా నిర్ధారించిన పక్షంలో,
+            చట్టప్రకారం గరిష్టంగా <span class="highlight">రెండు సంవత్సరాల జైలు శిక్ష లేదా చెక్కు మొత్తానికి</span>
+            <span class="highlight">రెండింతల వరకు జరిమానా</span> లేదా రెండూ విధించే అవకాశం ఉంది.
+        </div>
+
+        <div class="body-text">
+            అయితే, ఈ కేసు రాజీ పడదగిన (Compoundable) క్రిమినల్ కేసు కావున,
+            <span class="date-highlight">18-07-2026 (శనివారం)</span> న నిర్వహించబడే ప్రత్యేకంగా
+            చెక్ బౌన్స్ కేసుల కోసం జాతీయ లోక్ అదాలత్ సందర్భంగా
+            పరస్పర రాజీ ద్వారా కేసును పరిష్కరించుకునే అవకాశం కలదు.
+        </div>
+
+        <div class="body-text">
+            కాబట్టి, మీరు పై తేదీన <span class="court-highlight" id="imgCourtName2">Karimnagar</span> కోర్టులో నిర్వహించబడే
+            లోక్ అదాలత్‌కు హాజరై సెటిల్మెంట్ చేసుకోవలసిందిగా కోరడమైనది.
+            రాజీ ద్వారా వివాదాన్ని పరిష్కరించుకోవడం వల్ల భవిష్యత్తులో అనవసర
+            న్యాయపరమైన ఖర్చులు మరియు ఇబ్బందులను నివారించవచ్చు.
+        </div>
+
+        <!-- Slogan -->
+        <div class="slogan">
+            <div class="line">మీ రుణం, మా బాధ్యత</div>
+            <div class="line">మీ భవిష్యత్తు, మా ప్రాధాన్యత</div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="company-name">Shriram Finance Limited</div>
+            <div class="contact-info">Customer Care: 1800 103 4959</div>
+            <div class="website">www.shriramfinance.in</div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // SAMPLE DATA - Replace with your actual customer data
+        // ============================================================
+        const sampleCustomer = [
+            "MALEKI STONE AND CO", // 0: Customer Name (used in image)
+            "BAVPT", // 1: Branch
+            "KOLA RAKESH", // 2: Field Officer
+            "MAT+1", // 3: Loan Status
+            "-173611", // 4: Principal Loss
+            "View", // 5: View Details
+            "15-09-2018", // 6: Agt Date
+            "KMNG3T809140025", // 7: Loan No
+            "DQ240R1-0485", // 8: Vehicle No
+            "MALEKI STONE AND CO", // 9: Borrower Name
+            "LIKHITH REDDY KUMBAM", // 10: Guarantor Name
+            "9441153399", // 11: BorrowerMobile
+            "9063087639", // 12: GuarantorMobile
+            "183/2023", // 13: NI act No
+            "Karimnagar", // 14: Court Name
+            "NO", // 15: EP No
+            "NO", // 16: AWARD NO/YEAR
+            "NO", // 17: AWARD STATUS
+            "NO", // 18: ARBITRATOR NAME
+            "NO", // 19: SEC17 No
+            "3200000", // 20: Loan Amount
+            "3200000", // 21: TOTAL WCL
+            "0", // 22: Only Child Amount
+            "1925", // 23: Total Expences
+            "2793015", // 24: Penality
+            "3375536", // 25: Total Receipt
+            "Machinery", // 26: Segment
+            "SANDVIK DQ240R", // 27: Vehicle Description
+            "2014", // 28: YearofM
+            "30-09-2021", // 29: LastreceiptDate
+            "270000", // 30: Last receipt Amount
+            "15-03-2021", // 31: ParentDuedate
+            "84303100-", // 32: Chassis No.
+            "SRIKANTH V", // 33: SOURCEOFFICER
+            "3463714", // 34: Arrears
+            "1365811(10%), 416609(5%)", // 35: IRR est
+            "1-0", // 36: buckCust
+            "0-1" // 37: buckGuar
+        ];
+
+        // ============================================================
+        // MAIN LOGIC
+        // ============================================================
+
+        let currentCustomer = null;
+
+        // DOM refs for display
+        const displayCustName = document.getElementById('displayCustName');
+        const displayCourt = document.getElementById('displayCourt');
+        const displayNiAct = document.getElementById('displayNiAct');
+        const displayCaseNo = document.getElementById('displayCaseNo');
+        const statusMsg = document.getElementById('statusMsg');
+
+        // Image container refs
+        const imgCustName = document.getElementById('imgCustName');
+        const imgCaseNo = document.getElementById('imgCaseNo');
+        const imgCourt = document.getElementById('imgCourt');
+        const imgGreeting = document.getElementById('imgGreeting');
+        const imgNiAct = document.getElementById('imgNiAct');
+        const imgCourtName1 = document.getElementById('imgCourtName1');
+        const imgCourtName2 = document.getElementById('imgCourtName2');
+
+        /**
+         * Update UI with customer data
+         */
+        function updateUI(customer) {
+            if (!customer) {
+                displayCustName.textContent = 'No data';
+                displayCourt.textContent = 'No data';
+                displayNiAct.textContent = 'No data';
+                displayCaseNo.textContent = 'No data';
+                return;
+            }
+
+            // Extract values
+            const custName = customer[0] || customer[9] || 'Unknown';
+            const court = customer[14] || 'Unknown Court';
+            const niAct = customer[13] || 'N/A';
+            const caseNo = `C.C./S.T.C. No. ${niAct}`;
+
+            // Update info display
+            displayCustName.textContent = custName;
+            displayCourt.textContent = court;
+            displayNiAct.textContent = niAct;
+            displayCaseNo.textContent = caseNo;
+
+            // Update image container
+            const greetingText = `శ్రీ/శ్రీమతి ${custName} గారికి,`;
+            imgCustName.textContent = `శ్రీ/శ్రీమతి ${custName}`;
+            imgCaseNo.textContent = caseNo;
+            imgCourt.textContent = `📍 ${court} న్యాయస్థానం`;
+            imgGreeting.textContent = greetingText;
+            imgNiAct.textContent = caseNo;
+            imgCourtName1.textContent = court;
+            imgCourtName2.textContent = court;
+        }
+
+        /**
+         * Set customer data - Call this from your click handler
+         */
+        function setCustomerData(customer) {
+            currentCustomer = customer;
+            updateUI(customer);
+            statusMsg.textContent = '✅ Customer loaded';
+            statusMsg.className = 'status-msg success';
+            setTimeout(() => {
+                if (statusMsg.textContent === '✅ Customer loaded') {
+                    statusMsg.textContent = '';
+                    statusMsg.className = 'status-msg';
+                }
+            }, 2000);
+        }
+
+        /**
+         * Generate image and share via WhatsApp
+         */
+        function shareImageOnWhatsApp() {
+            const btn = document.getElementById('shareWhatsAppBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span> Generating...';
+            statusMsg.textContent = '';
+            statusMsg.className = 'status-msg';
+
+            if (!currentCustomer) {
+                statusMsg.textContent = '❌ No customer data. Select a customer first.';
+                statusMsg.className = 'status-msg error';
+                btn.disabled = false;
+                btn.innerHTML =
+                    `<svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Share as Image on WhatsApp`;
+                return;
+            }
+
+            const container = document.getElementById('image-container');
+
+            html2canvas(container, {
+                scale: 2.5,
+                useCORS: true,
+                backgroundColor: '#ffffff',
+                logging: false,
+                width: container.scrollWidth,
+                height: container.scrollHeight,
+                onclone: function(clonedDoc) {
+                    // Ensure all text is rendered properly
+                }
+            }).then(canvas => {
+                const imageData = canvas.toDataURL('image/jpeg', 0.95);
+                const blob = dataURLToBlob(imageData);
+                const file = new File([blob], 'lok_adalat_notice.jpg', { type: 'image/jpeg' });
+
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'Lok Adalat Notice',
+                        files: [file],
+                    }).then(() => {
+                        statusMsg.textContent = '✅ Shared successfully!';
+                        statusMsg.className = 'status-msg success';
+                        resetButton();
+                    }).catch(err => {
+                        console.warn('Share cancelled:', err);
+                        downloadImage(canvas);
+                        statusMsg.textContent = '⚠️ Downloaded instead.';
+                        statusMsg.className = 'status-msg info';
+                        resetButton();
+                    });
+                } else {
+                    downloadImage(canvas);
+                    statusMsg.textContent = '📥 Image downloaded. Share manually on WhatsApp.';
+                    statusMsg.className = 'status-msg info';
+                    resetButton();
+                }
+            }).catch(err => {
+                console.error('html2canvas error:', err);
+                statusMsg.textContent = '❌ Failed to generate image.';
+                statusMsg.className = 'status-msg error';
+                resetButton();
+            });
+        }
+
+        function resetButton() {
+            const btn = document.getElementById('shareWhatsAppBtn');
+            btn.disabled = false;
+            btn.innerHTML =
+                `<svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Share as Image on WhatsApp`;
+        }
+
+        function dataURLToBlob(dataURL) {
+            const arr = dataURL.split(',');
+            const mime = arr[0].match(/:(.*?);/)[1];
+            const bstr = atob(arr[1]);
+            let n = bstr.length;
+            const u8arr = new Uint8Array(n);
+            while (n--) {
+                u8arr[n] = bstr.charCodeAt(n);
+            }
+            return new Blob([u8arr], { type: mime });
+        }
+
+        function downloadImage(canvas) {
+            const link = document.createElement('a');
+            link.download = `lok_adalat_notice_${Date.now()}.jpg`;
+            link.href = canvas.toDataURL('image/jpeg', 0.95);
+            link.click();
+        }
+
+        // ============================================================
+        // EVENT LISTENERS
+        // ============================================================
+
+        document.getElementById('shareWhatsAppBtn').addEventListener('click', shareImageOnWhatsApp);
+
+        document.getElementById('refreshBtn').addEventListener('click', function() {
+            if (currentCustomer) {
+                updateUI(currentCustomer);
+                statusMsg.textContent = '✅ Preview refreshed';
+                statusMsg.className = 'status-msg success';
+                setTimeout(() => {
+                    if (statusMsg.textContent === '✅ Preview refreshed') {
+                        statusMsg.textContent = '';
+                        statusMsg.className = 'status-msg';
+                    }
+                }, 2000);
+            } else {
+                statusMsg.textContent = '⚠️ No customer data.';
+                statusMsg.className = 'status-msg info';
+            }
+        });
+
+        // ============================================================
+        // INITIAL LOAD WITH SAMPLE DATA
+        // ============================================================
+
+        // Load sample data on page load
+        setCustomerData(sampleCustomer);
+
+        // Expose the function globally so you can call it from your table click handler
+        window.setCustomerData = setCustomerData;
+
+        console.log('✅ Lok Adalat Notice Image Generator ready.');
+        console.log('ℹ️ Call window.setCustomerData(customerArray) to update.');
+        console.log('ℹ️ customer[0]=Name, customer[13]=NI Act, customer[14]=Court');
+    </script>
+
+</body>
+</html>
