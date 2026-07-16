@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shriram Finance - Lok Adalat Notice</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#d8d8d8;font-family:'Noto Sans Telugu',sans-serif}
+#poster{width:1080px;margin:20px auto;background:#fff;border:8px solid #c8a03a;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.header{background:linear-gradient(135deg,#032b63,#0b5bb5);text-align:center;padding:30px}
+.logo{max-width:420px;width:70%;background:#fff;padding:10px;border-radius:12px}
+.tag{color:#ffd86d;font-weight:700;margin-top:10px}
+.title{width:70%;margin:25px auto;background:#0b4ea2;color:#ffd86d;border:4px solid #d9b04b;border-radius:18px;padding:16px;font-size:38px;font-weight:800;text-align:center}
+.cards{display:flex;gap:18px;padding:20px}
+.card{flex:1;background:#fff;border-radius:14px;padding:16px;box-shadow:0 5px 15px rgba(0,0,0,.15);text-align:center}
+.label{font-size:22px;color:#0b4ea2;font-weight:bold}
+.value{font-size:28px;color:#c00000;font-weight:bold;margin-top:8px}
+.content{padding:35px;font-size:28px;line-height:1.9;text-align:justify}
+.section{display:flex;margin-top:28px}
+.icon{width:64px;height:64px;border-radius:50%;background:#0b4ea2;color:#fff;display:flex;justify-content:center;align-items:center;font-size:30px;margin-right:18px;flex:none}
+.red{color:#c00000;font-weight:bold}
+.contact{margin:30px;border:3px solid #d7ae44;border-radius:14px;background:#faf8f1;padding:20px}
+.contact h2{margin:0 0 15px;color:#0b4ea2;text-align:center}
+.contact table{width:100%;border-collapse:collapse;font-size:24px}
+.contact td{padding:10px;border-bottom:1px solid #ddd}
+.footer{background:#032b63;color:#fff;padding:18px 25px;display:flex;justify-content:space-between;font-size:22px}
+.actions{text-align:center;padding:20px}
+button{padding:12px 24px;font-size:18px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div id="poster">
+
+<div class="header">
+<img class="logo" src="shriram-finance-logo-png_seeklogo-461364.png">
+<div class="tag">EMPOWERING PEOPLE THROUGH PROSPERITY</div>
+</div>
+
+<div class="title">జాతీయ లోక్ అదాలత్ నోటీసు</div>
+
+<div class="cards">
+<div class="card"><div class="label">కస్టమర్</div><div id="custName" class="value"></div></div>
+<div class="card"><div class="label">కేసు నంబర్</div><div id="caseNo" class="value"></div></div>
+<div class="card"><div class="label">కోర్టు</div><div id="court" class="value"></div></div>
+</div>
+
+<div class="content" id="notice"></div>
+
+<div class="contact">
+<h2>మరింత సమాచారం కొరకు సంప్రదించండి</h2>
+<table>
+<tr><td><b>బ్రాంచ్ రికవరీ మేనేజర్</b></td><td id="manager"></td></tr>
+<tr><td><b>మొబైల్ నం.</b></td><td id="mobile"></td></tr>
+<tr><td><b>అడ్వకేట్</b></td><td id="advocate"></td></tr>
+<tr><td><b>బ్రాంచ్</b></td><td id="place"></td></tr>
+</table>
+</div>
+
+<div class="footer">
+<div>📞 <span id="phone"></span></div>
+<div>🌐 <span id="website"></span></div>
+</div>
+
+</div>
+
+<div class="actions">
+<button onclick="downloadPoster()">Generate PNG</button>
+</div>
+
+<script>
+const customer={
+custName:"రమేష్ కుమార్",
+caseNo:"334/2020",
+court:"Principal JMFC Karimnagar",
+lokAdalatDate:"18-07-2026 (శనివారం)",
+phone:"1800 103 4959",
+website:"www.shriramfinance.in"
+};
+
+const branch={
+manager:"Ramesh Kumar",
+mobile:"9876543210",
+advocate:"P. Satyanarayana, Advocate",
+place:"Karimnagar"
+};
+
+custName.textContent=customer.custName;
+caseNo.textContent=customer.caseNo;
+court.textContent=customer.court;
+phone.textContent=customer.phone;
+website.textContent=customer.website;
+
+manager.textContent=branch.manager;
+mobile.textContent=branch.mobile;
+advocate.textContent=branch.advocate;
+place.textContent=branch.place;
+
+notice.innerHTML=`
+<b>శ్రీ/శ్రీమతి ${customer.custName} గారికి,</b><br><br>
+
+నా క్లయింట్ <b>శ్రీరామ్ ఫైనాన్స్ లిమిటెడ్</b> తరఫున తెలియజేయునదేమనగా,
+మీపై దాఖలైన చెక్ బౌన్స్ కేసు <b>C.C./S.T.C. No. ${customer.caseNo}</b>
+ప్రస్తుతం <b>${customer.court}</b> న్యాయస్థానంలో పెండింగ్‌లో ఉన్నది.
+
+<div class="section">
+<div class="icon">⚖</div>
+<div>
+ఈ కేసు నెగోషియబుల్ ఇన్‌స్ట్రుమెంట్స్ చట్టం, 1881 లోని సెక్షన్ 138 కింద నమోదు చేయబడినది. కోర్టు దోషిగా నిర్ధారించిన పక్షంలో రెండు సంవత్సరాల జైలు శిక్ష లేదా చెక్కు మొత్తానికి రెండింతల వరకు జరిమానా లేదా రెండూ విధించే అవకాశం ఉంది.
+</div>
+</div>
+
+<div class="section">
+<div class="icon">📅</div>
+<div>
+ఈ కేసు రాజీ పడదగిన (Compoundable) కేసు. <span class="red">${customer.lokAdalatDate}</span> న నిర్వహించబడే జాతీయ లోక్ అదాలత్ సందర్భంగా రాజీ ద్వారా కేసును పరిష్కరించుకోవచ్చు.
+</div>
+</div>
+
+<div class="section">
+<div class="icon">🤝</div>
+<div>
+కాబట్టి, మీరు పై తేదీన <b>${customer.court}</b> కోర్టులో నిర్వహించబడే లోక్ అదాలత్‌కు హాజరై సెటిల్మెంట్ చేసుకోవలసిందిగా కోరడమైనది.
+</div>
+</div>
+`;
+
+function downloadPoster(){
+html2canvas(document.getElementById("poster"),{scale:2,useCORS:true}).then(c=>{
+const a=document.createElement("a");
+a.download="LokAdalatNotice.png";
+a.href=c.toDataURL("image/png");
+a.click();
+});
+}
+</script>
+
+</body>
+</html>
