@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Loan Table QR & Image Generator</title>
+
+<!-- QR generation -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<!-- QR scanning -->
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<!-- High quality image export -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    margin: 0;
+    padding: 15px;
+}
+
+h2 {
+    text-align: center;
+    color: #12345a;
+}
+
+button {
+    padding: 12px 18px;
+    margin: 6px;
+    background: #0756a3;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #003c78;
+}
+
+.section {
+    background: white;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #ccc;
+}
+
+#qrcode {
+    display: flex;
+    justify-content: center;
+    margin: 20px;
+}
+
+#reader {
+    width: 100%;
+    max-width: 400px;
+    margin: auto;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+#resultTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    background: white;
+}
+
+#resultTable th {
+    background: #12345a;
+    color: white;
+}
+
+#resultTable th,
+#resultTable td {
+    border: 1px solid #777;
+    padding: 9px;
+    text-align: center;
+}
+
+#resultTable td:nth-child(4) {
+    text-align: left;
+    font-weight: bold;
+}
+
+#resultTable tr:nth-child(even) {
+    background: #edf3fa;
+}
+
+#resultTable tr {
+    page-break-inside: avoid;
+}
+
+#imageArea {
+    padding: 25px;
+    background: white;
+    width: 1100px;
+    box-sizing: border-box;
+}
+
+#imageArea h2 {
+    margin-bottom: 20px;
+}
+
+.note {
+    color: #555;
+    font-size: 14px;
+}
+
+@media print {
+    body {
+        background: white;
+    }
+
+    button, .section {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h2>Loan Demand QR & Image Generator</h2>
+
+<div class="section">
+
+<h3>Computer: Generate QR Code</h3>
+
+<p>Click the button to create a QR code containing your table data.</p>
+
+<button onclick="generateQR()">Generate QR Code</button>
+
+<div id="qrcode"></div>
+
+<p class="note" id="qrStatus"></p>
+
+</div>
+
+<div class="section">
+
+<h3>Mobile: Scan QR Code</h3>
+
+<p>
+Open this same HTML page on your Android mobile.
+Use the scanner below to scan the QR code displayed on your computer.
+</p>
+
+<button onclick="startScanner()">Start Scanner</button>
+
+<button onclick="stopScanner()">Stop Scanner</button>
+
+<div id="reader"></div>
+
+<p id="scanStatus"></p>
+
+</div>
+
+<div class="section">
+
+<h3>Table Image</h3>
+
+<p>After scanning, the table will appear below.</p>
+
+<button onclick="downloadImage()">Download High Quality PNG</button>
+
+<div id="imageArea">
+
+<h2>Loan Demand & Arrears Report</h2>
+
+<div class="table-container">
+
+<table id="resultTable">
+
+<thead>
+<tr>
+<th>#</th>
+<th>Ag_Date</th>
+<th>Veh ID</th>
+<th>Cust Name</th>
+<th>Month Demand</th>
+<th>Closing Arrears</th>
+<th>Arrears / EMI</th>
+</tr>
+</thead>
+
+<tbody id="tableBody"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+// Compact table data
+const data = [
+[1,"12/18/24","-","AMBALA MADHUKAR",404790,820864,1.97],
+[2,"2/25/25","TS02FB-4555","VAMAN RAO GANDLA",99824,494047,1.93],
+[3,"4/24/25","TS35C-7990","SRIDHAR EDLA",298251,638795,1.00],
+[4,"5/2/25","TS02FD-3390","RAMCHANDRAM KORUKANTI",39325,258830,1.00],
+[5,"7/24/25","TS09UC-8225","Gangilla Jagan Reddy",24335,550261,2.00],
+[6,"9/2/25","TG02B5941","Musku Madhu",12552,237254,1.02],
+[7,"9/11/25","TS15UC-1566","Nadimetla Ramesh",539376,882166,1.95],
+[8,"9/24/25","TS02EG-1786","Godala Nagesh",40653,143369,1.57],
+[9,"9/27/25","TS25A-3517","SRINIVAS CHINDAM",-2540,184360,1.00],
+[10,"11/7/25","TS02UA-1439","BHAGYAWATHI MOGILI",20940,302650,1.00],
+[11,"12/17/25","AP01Y-6552","Shaik Mohammad Ali",32085,111887,1.04],
+[12,"1/31/26","AP36AP-8836","PENDYALA ANANTHA REDDY",6273,145504,1.00],
+[13,"4/20/26","TS02UC-9309","Putta Anjaneyulu",23150,99950,1.92],
+[14,"3/2/26","TS01UA-4824","Kandunuri Srinivas",8808,88080,1.34],
+[15,"2/28/26","-","VAMAN RAO GANDLA",50,86131,1.97],
+[16,"3/2/26","-","Kolepaka Anjaiah",160,44056,1.00],
+[17,"3/21/26","TS02UA-7928","DANDUGULA SRIKANTHA",23229,94296,1.00]
+];
+
+// Build table
+function displayTable(rows) {
+
+    const tbody = document.getElementById("tableBody");
+
+    tbody.innerHTML = "";
+
+    rows.forEach(row => {
+
+        const tr = document.createElement("tr");
+
+        row.forEach(value => {
+
+            const td = document.createElement("td");
+
+            td.textContent = value;
+
+            tr.appendChild(td);
+
+        });
+
+        tbody.appendChild(tr);
+
+    });
+}
+
+// Display initial table
+displayTable(data);
+
+
+// Generate QR
+function generateQR() {
+
+    document.getElementById("qrcode").innerHTML = "";
+
+    // Compact JSON data
+    const qrData = JSON.stringify(data);
+
+    new QRCode(document.getElementById("qrcode"), {
+
+        text: qrData,
+
+        width: 500,
+
+        height: 500,
+
+        correctLevel: QRCode.CorrectLevel.L
+
+    });
+
+    document.getElementById("qrStatus").innerText =
+        "QR generated. Open this HTML on your mobile and scan.";
+
+}
+
+
+// QR scanner
+let scanner = null;
+
+async function startScanner() {
+
+    if (!window.Html5Qrcode) {
+        document.getElementById("scanStatus").innerText =
+            "Scanner library failed to load. Check internet connection.";
+        return;
+    }
+
+    scanner = new Html5Qrcode("reader");
+
+    try {
+
+        await scanner.start(
+
+            { facingMode: "environment" },
+
+            {
+                fps: 10,
+                qrbox: { width: 300, height: 300 }
+            },
+
+            function(decodedText) {
+
+                try {
+
+                    const decodedData = JSON.parse(decodedText);
+
+                    if (!Array.isArray(decodedData) ||
+                        !decodedData.every(row =>
+                            Array.isArray(row) && row.length === 7
+                        )) {
+                        throw new Error("Invalid table data");
+                    }
+
+                    displayTable(decodedData);
+
+                    document.getElementById("scanStatus").innerText =
+                        "QR scanned successfully! Table reconstructed.";
+
+                    stopScanner();
+
+                } catch(e) {
+
+                    document.getElementById("scanStatus").innerText =
+                        "QR data is not a valid table.";
+
+                }
+
+            }
+
+        );
+
+        document.getElementById("scanStatus").innerText =
+            "Camera started. Point it at your computer QR code.";
+
+    } catch(error) {
+
+        document.getElementById("scanStatus").innerText =
+            "Camera error: " + error;
+
+    }
+
+}
+
+
+// Stop scanner
+async function stopScanner() {
+
+    if (scanner) {
+
+        try {
+
+            if (scanner.isScanning) {
+                await scanner.stop();
+            }
+
+            scanner.clear();
+
+        } catch(e) {}
+
+        scanner = null;
+
+    }
+
+}
+
+
+// Download high quality image
+async function downloadImage() {
+
+    const area = document.getElementById("imageArea");
+
+    const canvas = await html2canvas(area, {
+
+        scale: 3,
+
+        backgroundColor: "#ffffff",
+
+        useCORS: true
+
+    });
+
+    const link = document.createElement("a");
+
+    link.download = "Loan_Demand_Report.png";
+
+    link.href = canvas.toDataURL("image/png");
+
+    link.click();
+
+}
+
+</script>
+
+</body>
+</html>
